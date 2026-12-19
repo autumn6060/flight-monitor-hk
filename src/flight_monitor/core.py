@@ -236,7 +236,9 @@ def _extract_depart_date(text: str, today: date) -> date | None:
     if m:
         y, mo = int(m.group(1)), int(m.group(2))
         if 1 <= mo <= 12:
-            return date(y, mo, 15)
+            cand = date(y, mo, 15)
+            # 已過去嘅月份多數係推廣起始日，唔係出發日，當未定
+            return cand if cand >= today else None
     m = re.search(r"(\d{1,2})\s*月\s*(\d{1,2})\s*日", text)
     if m:
         mo, d = int(m.group(1)), int(m.group(2))
@@ -244,6 +246,9 @@ def _extract_depart_date(text: str, today: date) -> date | None:
             cand = date(today.year, mo, d)
             if cand < today - timedelta(days=30):
                 cand = date(today.year + 1, mo, d)
+            elif cand < today:
+                # 最近過去嘅日期多數係推廣起始日，當未定
+                return None
             return cand
     m = re.search(r"(\d{1,2})\s*月(?:至|-|–|—)\s*(\d{1,2})\s*月", text)
     if m:
