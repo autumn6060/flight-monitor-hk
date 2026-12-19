@@ -1,0 +1,61 @@
+name: 更新機票價格
+
+on:
+  schedule:
+    # 每 8 小時一次（UTC 00:00 / 08:00 / 16:00 = 香港時間 08:00 / 16:00 / 00:00）
+    - cron: "0 0,8,16 * * *"
+  workflow_dispatch: {}   # 亦可喺 Actions 頁面手動撳 Run workflow
+
+permissions:
+  contents: write   # commit 更新後嘅 data/ 同 docs/ 返 repo
+  issues: write     # 有筍盤時開 Issue 通知你
+
+concurrency:
+  group: flight-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: 安裝依賴
+        run: pip install -r requirements.txt
+
+      - name: 抓取價格、產生網站、有筍盤先發警報
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 以下全部可選，喺 repo Settings → Secrets and variables → Actions 設定
+          TRAVELPAYOUTS_TOKEN: ${{ secrets.TRAVELPAYOUTS_TOKEN }}
+          CHEAPFLIGHTRADAR_RSS_URL: ${{ secrets.CHEAPFLIGHTRADAR_RSS_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          # 你個 GitHub Pages 網址（可選，警報入面會附連結）
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: python src/run.py
+
+      - name: Commit 更新
+        run: |
+          git config user.name "flight-price-monitor[bot]"
+          git config user.email "actions@github.com"
+          git add data docs
+          if git diff --cached --quiet; then
+            echo "冇變化，唔使 commit"
+          else
+            git commit -m "更新機票價格 $(TZ=Asia/Hong_Kong date '+%Y-%m-%d %H:%M HKT')"
+            git push
+          fi
+          
