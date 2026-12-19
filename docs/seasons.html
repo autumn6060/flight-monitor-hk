@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>淡季／旺季比較｜平機票監察站</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#17202a;--muted:#68707a;--line:#e3e7ec;
+--accent:#0b6bcb;--good:#0a7d42;--warn:#b45309;--warnbg:#fff7e8;--goodbg:#e9f7ef}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#0b3d66,#0b6bcb);color:#fff;padding:28px 20px 22px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header h1{margin:0 0 4px;font-size:28px}header p{margin:2px 0;opacity:.92}
+nav{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.55);
+padding:6px 14px;border-radius:999px;font-size:14px}
+nav a.active{background:#fff;color:#0b3d66;font-weight:700}
+main{padding:20px 0 40px}h2{font-size:20px;margin:26px 0 12px}
+.note{color:var(--muted);font-size:14px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.filters select,.filters input{padding:8px 10px;border:1px solid var(--line);
+border-radius:8px;background:#fff;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card .route{font-size:17px;font-weight:700}
+.card .price{font-size:26px;font-weight:800;color:var(--accent);margin:6px 0 2px}
+.card .meta{color:var(--muted);font-size:14px}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:13px;font-weight:700}
+.badge.good{background:var(--goodbg);color:var(--good)}
+.badge.warn{background:var(--warnbg);color:var(--warn)}
+.badge.plain{background:#eef2f6;color:var(--muted)}
+.remark{font-size:14px;margin-top:8px}
+.remark.warn{color:var(--warn)}
+a.src{color:var(--accent);text-decoration:none;font-size:14px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+th{background:#eef3f8}.num{text-align:right;font-variant-numeric:tabular-nums}
+footer{color:var(--muted);font-size:13px;padding:24px 0 40px}
+.deal{border-left:5px solid var(--good)}
+@media(max-width:640px){th,td{padding:8px 6px;font-size:14px}header h1{font-size:23px}}
+</style></head>
+<body>
+<header><div class="wrap">
+<h1>✈️ 平機票監察站</h1>
+<p>香港／深圳／廣州出發 · 每 8 小時自動更新</p>
+<p class="note" style="color:#dbeafe">最後更新：2026-12-19 11:30（香港時間）· 價格以港幣、來回、經濟艙計，並以包 20kg 寄艙行李為比較基準</p>
+<nav><a href="index.html">最新價格</a><a href="seasons.html" class="active">淡季／旺季比較</a></nav>
+</div></header>
+<main><div class="wrap">
+<h2>淡季／旺季價格比較（來回，連 20kg 行李估計總價）</h2>
+<p class="note">旺季定義：出發日期落入 暑假、聖誕／元旦、國慶假期、櫻花季（日本）、紅葉季（日本）、2027農曆新年、2027復活節、2028農曆新年、2028復活節 等時段（喺 config.yaml 可修改）；
+其餘日子為淡季。最低價同平均價嚟自系統累積嘅實測紀錄，樣本越多越準；
+未有實測嘅格會顯示參考平均價。單程優惠唔計入此表。</p>
+<table>
+<tr><th>航線</th><th>地區</th><th class="num">淡季最低</th><th class="num">淡季平均</th>
+<th class="num">旺季最低</th><th class="num">旺季平均</th></tr>
+<tr><td>香港 → 台北</td><td>台灣</td><td class="num">HK$1,543</td><td class="num">HK$1,600<br><span class="note">2 個樣本</span></td><td class="num">HK$1,294</td><td class="num">HK$1,294<br><span class="note">1 個樣本</span></td></tr><tr><td>香港 → 北京</td><td>中國內地</td><td class="num">—</td><td class="num">HK$2,200<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$2,970<br><span class="note">參考價，未有實測</span></td></tr><tr><td>香港 → 札幌</td><td>日本</td><td class="num">—</td><td class="num">HK$3,200<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$4,320<br><span class="note">參考價，未有實測</span></td></tr><tr><td>香港 → 仙台</td><td>日本</td><td class="num">—</td><td class="num">HK$2,800<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$3,780<br><span class="note">參考價，未有實測</span></td></tr><tr><td>香港 → 東京</td><td>日本</td><td class="num">—</td><td class="num">HK$3,000<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$4,050<br><span class="note">參考價，未有實測</span></td></tr><tr><td>香港 → 大阪</td><td>日本</td><td class="num">—</td><td class="num">HK$2,800<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$3,780<br><span class="note">參考價，未有實測</span></td></tr><tr><td>香港 → 名古屋</td><td>日本</td><td class="num">—</td><td class="num">HK$2,700<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$3,645<br><span class="note">參考價，未有實測</span></td></tr><tr><td>香港 → 福岡</td><td>日本</td><td class="num">HK$1,700</td><td class="num">HK$1,700<br><span class="note">1 個樣本</span></td><td class="num">—</td><td class="num">HK$3,510<br><span class="note">參考價，未有實測</span></td></tr><tr><td>香港 → 鹿兒島</td><td>日本</td><td class="num">—</td><td class="num">HK$2,600<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$3,510<br><span class="note">參考價，未有實測</span></td></tr><tr><td>香港 → 沖繩</td><td>日本</td><td class="num">—</td><td class="num">HK$2,400<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$3,240<br><span class="note">參考價，未有實測</span></td></tr><tr><td>深圳 → 台北</td><td>台灣</td><td class="num">—</td><td class="num">HK$1,600<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$2,160<br><span class="note">參考價，未有實測</span></td></tr><tr><td>深圳 → 北京</td><td>中國內地</td><td class="num">—</td><td class="num">HK$2,200<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$2,970<br><span class="note">參考價，未有實測</span></td></tr><tr><td>深圳 → 札幌</td><td>日本</td><td class="num">—</td><td class="num">HK$3,200<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$4,320<br><span class="note">參考價，未有實測</span></td></tr><tr><td>深圳 → 仙台</td><td>日本</td><td class="num">—</td><td class="num">HK$2,800<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$3,780<br><span class="note">參考價，未有實測</span></td></tr><tr><td>深圳 → 東京</td><td>日本</td><td class="num">—</td><td class="num">HK$3,000<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$4,050<br><span class="note">參考價，未有實測</span></td></tr><tr><td>深圳 → 大阪</td><td>日本</td><td class="num">—</td><td class="num">HK$2,800<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$3,780<br><span class="note">參考價，未有實測</span></td></tr><tr><td>深圳 → 名古屋</td><td>日本</td><td class="num">—</td><td class="num">HK$2,700<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$3,645<br><span class="note">參考價，未有實測</span></td></tr><tr><td>深圳 → 福岡</td><td>日本</td><td class="num">—</td><td class="num">HK$2,600<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$3,510<br><span class="note">參考價，未有實測</span></td></tr><tr><td>深圳 → 鹿兒島</td><td>日本</td><td class="num">—</td><td class="num">HK$2,600<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$3,510<br><span class="note">參考價，未有實測</span></td></tr><tr><td>深圳 → 沖繩</td><td>日本</td><td class="num">—</td><td class="num">HK$2,400<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$3,240<br><span class="note">參考價，未有實測</span></td></tr><tr><td>香港 → 西雅圖</td><td>北美西岸</td><td class="num">—</td><td class="num">HK$6,500<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$8,775<br><span class="note">參考價，未有實測</span></td></tr><tr><td>香港 → 溫哥華</td><td>北美西岸</td><td class="num">—</td><td class="num">HK$6,500<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$8,775<br><span class="note">參考價，未有實測</span></td></tr><tr><td>香港 → 波特蘭（西雅圖附近）</td><td>北美西岸</td><td class="num">—</td><td class="num">HK$7,000<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$9,450<br><span class="note">參考價，未有實測</span></td></tr><tr><td>香港 → 貝靈漢（溫哥華／西雅圖附近）</td><td>北美西岸</td><td class="num">—</td><td class="num">HK$7,000<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$9,450<br><span class="note">參考價，未有實測</span></td></tr><tr><td>香港 → 阿博茨福德（溫哥華附近）</td><td>北美西岸</td><td class="num">—</td><td class="num">HK$7,000<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$9,450<br><span class="note">參考價，未有實測</span></td></tr><tr><td>香港 → 達拉斯</td><td>德州</td><td class="num">—</td><td class="num">HK$7,500<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$10,125<br><span class="note">參考價，未有實測</span></td></tr><tr><td>香港 → 休斯頓</td><td>德州</td><td class="num">—</td><td class="num">HK$7,500<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$10,125<br><span class="note">參考價，未有實測</span></td></tr><tr><td>香港 → 奧斯汀</td><td>德州</td><td class="num">—</td><td class="num">HK$8,000<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$10,800<br><span class="note">參考價，未有實測</span></td></tr><tr><td>深圳 → 西雅圖</td><td>北美西岸</td><td class="num">—</td><td class="num">HK$6,175<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$8,336<br><span class="note">參考價，未有實測</span></td></tr><tr><td>深圳 → 溫哥華</td><td>北美西岸</td><td class="num">—</td><td class="num">HK$6,175<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$8,336<br><span class="note">參考價，未有實測</span></td></tr><tr><td>深圳 → 波特蘭（西雅圖附近）</td><td>北美西岸</td><td class="num">—</td><td class="num">HK$6,650<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$8,978<br><span class="note">參考價，未有實測</span></td></tr><tr><td>深圳 → 貝靈漢（溫哥華／西雅圖附近）</td><td>北美西岸</td><td class="num">—</td><td class="num">HK$6,650<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$8,978<br><span class="note">參考價，未有實測</span></td></tr><tr><td>深圳 → 阿博茨福德（溫哥華附近）</td><td>北美西岸</td><td class="num">—</td><td class="num">HK$6,650<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$8,978<br><span class="note">參考價，未有實測</span></td></tr><tr><td>深圳 → 達拉斯</td><td>德州</td><td class="num">—</td><td class="num">HK$7,125<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$9,619<br><span class="note">參考價，未有實測</span></td></tr><tr><td>深圳 → 休斯頓</td><td>德州</td><td class="num">—</td><td class="num">HK$7,125<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$9,619<br><span class="note">參考價，未有實測</span></td></tr><tr><td>深圳 → 奧斯汀</td><td>德州</td><td class="num">—</td><td class="num">HK$7,600<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$10,260<br><span class="note">參考價，未有實測</span></td></tr><tr><td>廣州 → 西雅圖</td><td>北美西岸</td><td class="num">—</td><td class="num">HK$6,175<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$8,336<br><span class="note">參考價，未有實測</span></td></tr><tr><td>廣州 → 溫哥華</td><td>北美西岸</td><td class="num">—</td><td class="num">HK$6,175<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$8,336<br><span class="note">參考價，未有實測</span></td></tr><tr><td>廣州 → 波特蘭（西雅圖附近）</td><td>北美西岸</td><td class="num">—</td><td class="num">HK$6,650<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$8,978<br><span class="note">參考價，未有實測</span></td></tr><tr><td>廣州 → 貝靈漢（溫哥華／西雅圖附近）</td><td>北美西岸</td><td class="num">—</td><td class="num">HK$6,650<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$8,978<br><span class="note">參考價，未有實測</span></td></tr><tr><td>廣州 → 阿博茨福德（溫哥華附近）</td><td>北美西岸</td><td class="num">—</td><td class="num">HK$6,650<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$8,978<br><span class="note">參考價，未有實測</span></td></tr><tr><td>廣州 → 達拉斯</td><td>德州</td><td class="num">—</td><td class="num">HK$7,125<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$9,619<br><span class="note">參考價，未有實測</span></td></tr><tr><td>廣州 → 休斯頓</td><td>德州</td><td class="num">—</td><td class="num">HK$7,125<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$9,619<br><span class="note">參考價，未有實測</span></td></tr><tr><td>廣州 → 奧斯汀</td><td>德州</td><td class="num">—</td><td class="num">HK$7,600<br><span class="note">參考價，未有實測</span></td><td class="num">—</td><td class="num">HK$10,260<br><span class="note">參考價，未有實測</span></td></tr>
+</table>
+</div></main>
+<footer><div class="wrap">
+<p>資料來源：Google Flights、Travelpayouts（Aviasales 快取價）、MeetHK、Flyday.hk、又飛啦 Flyagain.la、平機票雷達 CheapFlightRadar。
+機票價格隨時變動，顯示價錢只係監察時嘅紀錄，落單前請到來源網站確認最終價錢、日期同行李額。</p>
+</div></footer>
+<script>
+function applyFilters(){
+  const o=document.getElementById('f-origin').value;
+  const r=document.getElementById('f-region').value;
+  const q=document.getElementById('f-q').value.trim();
+  document.querySelectorAll('[data-route-card]').forEach(c=>{
+    const ok=(!o||c.dataset.origin===o)&&(!r||c.dataset.region===r)
+      &&(!q||c.dataset.search.includes(q));
+    c.style.display=ok?'':'none';
+  });
+}
+['f-origin','f-region','f-q'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el){el.addEventListener('input',applyFilters);el.addEventListener('change',applyFilters);}
+});
+</script>
+</body></html>

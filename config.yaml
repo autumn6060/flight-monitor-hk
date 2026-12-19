@@ -1,0 +1,146 @@
+# ============================================================
+# 機票價格監察 — 設定檔（改呢度就得，唔使改程式）
+# 所有價格以港幣（HKD）、來回、經濟艙、1 位成人為準，
+# 並以「包 20kg 寄艙行李」為比較基準。
+# ============================================================
+
+site:
+  title: "平機票監察站"
+  subtitle: "香港／深圳／廣州出發 · 每 8 小時自動更新"
+  timezone: "Asia/Hong_Kong"
+
+# ---------- 航線 ----------
+# origins_short / destinations_short：短途（台北、北京、日本）
+# origins_long  / destinations_long ：長途（西雅圖、溫哥華及附近、德州）
+# code 用城市代碼（TYO=東京、OSA=大阪、BJS=北京），搜尋時會涵蓋該城市所有機場。
+origins_short:
+  - { code: HKG, name: 香港 }
+  - { code: SZX, name: 深圳 }
+
+destinations_short:
+  - { code: TPE, name: 台北, region: 台灣, reference_avg_hkd: 1600 }
+  - { code: BJS, name: 北京, region: 中國內地, reference_avg_hkd: 2200 }
+  - { code: CTS, name: 札幌, region: 日本, reference_avg_hkd: 3200 }
+  - { code: SDJ, name: 仙台, region: 日本, reference_avg_hkd: 2800 }
+  - { code: TYO, name: 東京, region: 日本, reference_avg_hkd: 3000 }
+  - { code: OSA, name: 大阪, region: 日本, reference_avg_hkd: 2800 }
+  - { code: NGO, name: 名古屋, region: 日本, reference_avg_hkd: 2700 }
+  - { code: FUK, name: 福岡, region: 日本, reference_avg_hkd: 2600 }
+  - { code: KOJ, name: 鹿兒島, region: 日本, reference_avg_hkd: 2600 }
+  - { code: OKA, name: 沖繩, region: 日本, reference_avg_hkd: 2400 }
+
+origins_long:
+  - { code: HKG, name: 香港 }
+  - { code: SZX, name: 深圳 }
+  - { code: CAN, name: 廣州 }
+
+destinations_long:
+  - { code: SEA, name: 西雅圖, region: 北美西岸, reference_avg_hkd: 6500 }
+  - { code: YVR, name: 溫哥華, region: 北美西岸, reference_avg_hkd: 6500 }
+  # 「附近」機場：有時平一大截，值得一齊睇
+  - { code: PDX, name: 波特蘭（西雅圖附近）, region: 北美西岸, reference_avg_hkd: 7000 }
+  - { code: BLI, name: 貝靈漢（溫哥華／西雅圖附近）, region: 北美西岸, reference_avg_hkd: 7000 }
+  - { code: YXX, name: 阿博茨福德（溫哥華附近）, region: 北美西岸, reference_avg_hkd: 7000 }
+  - { code: DFW, name: 達拉斯, region: 德州, reference_avg_hkd: 7500 }
+  - { code: IAH, name: 休斯頓, region: 德州, reference_avg_hkd: 7500 }
+  - { code: AUS, name: 奧斯汀, region: 德州, reference_avg_hkd: 8000 }
+
+# reference_avg_hkd = 初期「參考平均價」（來回連 20kg 行李，淡季）。
+# 系統累積夠實測數據（見 alert.min_samples_for_measured_avg）之後，
+# 會自動改用實測平均價判斷平貴；你亦可隨時改上面嘅數字。
+
+# ---------- 淡季／旺季定義 ----------
+# 出發日期落入以下任何一個旺季時段 = 旺季，其餘 = 淡季。
+# 農曆新年、復活節每年日子唔同，記得每年更新一次（已預填 2027、2028）。
+peak_season:
+  # 每年固定時段（MM-DD 至 MM-DD，可跨年）
+  recurring:
+    - { name: 暑假, start: "07-01", end: "08-31" }
+    - { name: 聖誕／元旦, start: "12-20", end: "01-02" }
+    - { name: 國慶假期, start: "10-01", end: "10-07" }
+  # 只適用於日本航線
+  japan_only:
+    - { name: 櫻花季, start: "03-25", end: "04-10" }
+    - { name: 紅葉季, start: "11-15", end: "12-05" }
+  # 指定年份時段（YYYY-MM-DD）
+  dated:
+    - { name: 2027農曆新年, start: "2027-02-03", end: "2027-02-14" }
+    - { name: 2027復活節, start: "2027-03-25", end: "2027-03-29" }
+    - { name: 2028農曆新年, start: "2028-01-23", end: "2028-02-03" }
+    - { name: 2028復活節, start: "2028-04-13", end: "2028-04-17" }
+  # 旺季參考平均價 = 淡季參考平均價 × 此倍數（未有足夠實測數據時用）
+  reference_multiplier: 1.35
+
+# ---------- 行李 ----------
+baggage:
+  required_checked_kg: 20
+  # 優惠價不包寄艙行李時，用以下估計加購價（來回）計「估計連行李總價」，
+  # 只係估計，實際以航空公司結帳頁為準；可按你常用航空公司修改。
+  estimated_addon_roundtrip_hkd:
+    台灣: 400
+    中國內地: 400
+    日本: 600
+    北美西岸: 1200
+    德州: 1200
+
+# ---------- 數據來源 ----------
+sources:
+  google_flights:
+    enabled: true
+    # 每輪每條航線抽樣 2 組日期（1 組淡季 + 1 組旺季），月份逐輪輪換，
+    # 避免一次過查太多被 Google 封。checked_bags=1 即價錢已連 1 件寄艙行李估計費。
+    max_queries_per_run: 60
+    delay_seconds: 2.0
+    trip_days_short: 4     # 短途來回相隔日數
+    trip_days_long: 10     # 長途來回相隔日數
+    months_ahead: 7        # 抽樣未來幾多個月內嘅日期
+
+  travelpayouts:
+    # 免費快取價 API，需要 token（去 travelpayouts.com 註冊後喺 Profile 拎），
+    # 放喺 GitHub Secrets：TRAVELPAYOUTS_TOKEN。冇 token 會自動跳過。
+    enabled: true
+    months_ahead: 4
+    delay_seconds: 0.3
+
+  deal_blogs:
+    enabled: true
+    max_posts_per_site: 40
+    sites:
+      - { id: meethk, name: MeetHK, feed: "https://www.meethk.com/feed/" }
+      - { id: flyday, name: "Flyday.hk", feed: "https://flyday.hk/feed/" }
+      - { id: flyagain, name: "又飛啦 Flyagain.la", feed: "https://flyagain.la/feed/" }
+
+  cheapflightradar:
+    # 平機票雷達冇公開網站／RSS，主要喺 Instagram／Threads 發布，
+    # GitHub 伺服器直接抓 IG／Threads 通常會被登入牆擋住。
+    # 建議：用 RSSHub 或 rss.app 整一條 @cheapflightradar 嘅 RSS，
+    # 再將網址放喺 GitHub Secrets：CHEAPFLIGHTRADAR_RSS_URL。
+    # 未設定時，程式會嘗試抓公開 Threads 頁面（成功率唔保證，失敗會喺網站標示）。
+    enabled: true
+    threads_url: "https://www.threads.com/@cheapflightradar"
+
+# ---------- 優惠警報 ----------
+alert:
+  # 價格低於平均價幾多 % 先算「筍盤」並發警報。
+  # 設 0 = 只要低於平均價就通知（會好頻密）；預設 15 即低於平均 15% 先通知。
+  below_average_pct: 15
+  # 單程優惠預設唔發警報（回程價未知，好易誤判）；想收埋就改 true
+  include_one_way: false
+  # 累積到咁多個實測樣本後，改用實測平均價（之前用上面嘅參考平均價）
+  min_samples_for_measured_avg: 8
+  # 同一個優惠幾多日內唔重複通知
+  dedupe_days: 7
+  # 通知渠道（全部可選，冇筍盤就咩都唔發）：
+  # - github_issue：喺你個 repo 開 Issue，GitHub 會 email 你（零設定，預設開）
+  # - telegram：需要 Secrets TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID
+  # - email：需要 Secrets SMTP_HOST / SMTP_USER / SMTP_PASSWORD / ALERT_EMAIL_TO
+  # - webhook：需要 Secret ALERT_WEBHOOK_URL（POST JSON，可接 Discord／Slack／Make 等）
+  channels:
+    github_issue: true
+    telegram: true
+    email: true
+    webhook: true
+
+# ---------- 歷史數據 ----------
+history:
+  keep_days: 365

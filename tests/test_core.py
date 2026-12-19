@@ -1,0 +1,115 @@
+import sys
+from datetime import date
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
+
+from flight_monitor.alerts import find_deals
+from flight_monitor.core import (
+    Observation, build_routes, detect_baggage, load_config,
+    parse_deal_text, route_season_stats, season_of,
+)
+from flight_monitor.sources import sample_date_pairs
+
+CFG = load_config(Path(__file__).parent.parent / "config.yaml")
+ROUTES = build_routes(CFG)
+BY_DEST = {}
+for r in ROUTES:
+    BY_DEST.setdefault(r.dest, r)
+
+
+def test_routes_cover_request():
+    keys = {r.key for r in ROUTES}
+    for dest in ["TPE", "BJS", "CTS", "SDJ", "TYO", "OSA", "NGO", "FUK", "KOJ", "OKA"]:
+        assert f"HKG-{dest}" in keys and f"SZX-{dest}" in keys
+    for dest in ["SEA", "YVR", "DFW", "IAH", "AUS"]:
+        for origin in ["HKG", "SZX", "CAN"]:
+            assert f"{origin}-{dest}" in keys
+
+
+def test_seasons():
+    assert season_of(CFG, date(2027, 7, 15), "日本") == "旺季"
+    assert season_of(CFG, date(2027, 5, 12), "日本") == "淡季"
+    assert season_of(CFG, date(2027, 2, 6), "台灣") == "旺季"
+    assert season_of(CFG, date(2027, 3, 30), "日本") == "旺季"
+    assert season_of(CFG, date(2027, 3, 30), "台灣") == "淡季"
+    assert season_of(CFG, None, "日本") == "未定"
+
+
+def test_baggage_detection():
+    assert detect_baggage("來回連稅包20kg行李")[0] == "included"
+    assert detect_baggage("包23kg寄艙行李")[0] == "included"
+    assert detect_baggage("輕便飛，只包手提行李")[0] == "not_included"
+    assert detect_baggage("不包行李，行李另購")[0] == "not_included"
+    assert detect_baggage("來回連稅$1,999起")[0] == "unknown"
+
+
+def test_parse_deal_title():
+    obs = parse_deal_text(
+        CFG, BY_DEST, source="flyagain", source_name="Flyagain",
+        title="【台北】星宇航空來回台北連稅$1,543起！2027年1月至3月出發",
+        url="https://example.com/1", today=date(2026, 12, 19))
+    assert len(obs) == 1
+    assert obs[0].dest == "TPE" and obs[0].price_hkd == 1543
+    assert obs[0].baggage == "unknown"
+    assert "20kg" in obs[0].baggage_remark(CFG)
+
+
+def test_parse_multi_dest_and_skip_package():
+    obs = parse_deal_text(
+        CFG, BY_DEST, source="meethk", source_name="MeetHK",
+        title="香港快運日本優惠：東京來回連稅$1,888起、大阪來回連稅$1,688起，包20kg行李",
+        today=date(2026, 12, 19))
+    by_dest = {o.dest: o.price_hkd for o in obs}
+    assert by_dest == {"TYO": 1888, "OSA": 1688}
+    assert all(o.baggage == "included" for o in obs)
+    assert parse_deal_text(
+        CFG, BY_DEST, source="flyday", source_name="Flyday",
+        title="台北4日3夜套票包機票酒店每位$1,780起",
+        today=date(2026, 12, 19)) == []
+
+
+def test_parse_ignores_promo_amounts():
+    obs = parse_deal_text(
+        CFG, BY_DEST, source="flyday", source_name="Flyday",
+        title="用優惠碼滿$2,000減$100，福岡來回連稅$2,199起",
+        today=date(2026, 12, 19))
+    assert len(obs) == 1 and obs[0].price_hkd == 2199
+
+
+def test_not_included_adds_estimate():
+    o = Observation(source="x", source_name="x", origin="HKG", origin_name="香港",
+                    dest="TYO", dest_name="東京", region="日本", price_hkd=1500,
+                    baggage="not_included")
+    assert o.est_total_with_baggage(CFG) == 2100
+    assert "不包寄艙行李" in o.baggage_remark(CFG)
+
+
+def test_sample_dates_cover_both_seasons():
+    route = BY_DEST["TYO"]
+    pairs = sample_date_pairs(CFG, route, date(2026, 12, 19), rotation=0)
+    seasons = {season_of(CFG, d, route.region) for d, _ in pairs}
+    assert seasons == {"淡季", "旺季"}
+
+
+def test_deal_detection_below_average():
+    cheap = Observation(source="x", source_name="x", origin="HKG", origin_name="香港",
+                        dest="FUK", dest_name="福岡", region="日本", price_hkd=1700,
+                        depart_date="2027-01-17", baggage="included")
+    normal = Observation(source="x", source_name="x", origin="HKG", origin_name="香港",
+                         dest="FUK", dest_name="福岡", region="日本", price_hkd=2600,
+                         depart_date="2027-01-17", baggage="included")
+    deals = find_deals(CFG, ROUTES, [cheap, normal], {})
+    assert len(deals) == 1 and deals[0]["obs"].price_hkd == 1700
+
+
+def test_stats():
+    history = [
+        Observation(source="x", source_name="x", origin="HKG", origin_name="香港",
+                    dest="TPE", dest_name="台北", region="台灣", price_hkd=p,
+                    depart_date="2027-05-12", baggage="included")
+        for p in (1400, 1600, 1800)
+    ]
+    stats = route_season_stats(CFG, history)
+    s = stats[("HKG-TPE", "淡季", "來回")]
+    assert s["min"] == 1400 and s["avg"] == 1600 and s["count"] == 3

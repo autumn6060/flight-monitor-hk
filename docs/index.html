@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>最新價格｜平機票監察站</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#17202a;--muted:#68707a;--line:#e3e7ec;
+--accent:#0b6bcb;--good:#0a7d42;--warn:#b45309;--warnbg:#fff7e8;--goodbg:#e9f7ef}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#0b3d66,#0b6bcb);color:#fff;padding:28px 20px 22px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header h1{margin:0 0 4px;font-size:28px}header p{margin:2px 0;opacity:.92}
+nav{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.55);
+padding:6px 14px;border-radius:999px;font-size:14px}
+nav a.active{background:#fff;color:#0b3d66;font-weight:700}
+main{padding:20px 0 40px}h2{font-size:20px;margin:26px 0 12px}
+.note{color:var(--muted);font-size:14px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.filters select,.filters input{padding:8px 10px;border:1px solid var(--line);
+border-radius:8px;background:#fff;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card .route{font-size:17px;font-weight:700}
+.card .price{font-size:26px;font-weight:800;color:var(--accent);margin:6px 0 2px}
+.card .meta{color:var(--muted);font-size:14px}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:13px;font-weight:700}
+.badge.good{background:var(--goodbg);color:var(--good)}
+.badge.warn{background:var(--warnbg);color:var(--warn)}
+.badge.plain{background:#eef2f6;color:var(--muted)}
+.remark{font-size:14px;margin-top:8px}
+.remark.warn{color:var(--warn)}
+a.src{color:var(--accent);text-decoration:none;font-size:14px}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+th{background:#eef3f8}.num{text-align:right;font-variant-numeric:tabular-nums}
+footer{color:var(--muted);font-size:13px;padding:24px 0 40px}
+.deal{border-left:5px solid var(--good)}
+@media(max-width:640px){th,td{padding:8px 6px;font-size:14px}header h1{font-size:23px}}
+</style></head>
+<body>
+<header><div class="wrap">
+<h1>✈️ 平機票監察站</h1>
+<p>香港／深圳／廣州出發 · 每 8 小時自動更新</p>
+<p class="note" style="color:#dbeafe">最後更新：2026-12-19 11:30（香港時間）· 價格以港幣、來回、經濟艙計，並以包 20kg 寄艙行李為比較基準</p>
+<nav><a href="index.html" class="active">最新價格</a><a href="seasons.html">淡季／旺季比較</a></nav>
+</div></header>
+<main><div class="wrap">
+<p class="note">行李基準：需要 20kg 寄艙行李。不包行李嘅優惠會標示 ⚠️ 並估計連行李總價；未註明行李嘅會標示 ⚠️ 提醒確認。</p><h2>🔥 低於平均價嘅筍盤</h2><div class="grid"><article class="card deal" data-route-card
+ data-origin="香港" data-region="台灣"
+ data-search="香港台北台灣星宇航空">
+<div class="route">香港 → 台北</div>
+<div class="price">HK$1,294</div>
+<div><span class="badge plain">來回</span> <span class="badge plain">旺季</span> <span class="badge good">低於平均價 40%</span></div>
+<div class="meta">出發 2026-12-31 → 回程 2027-01-04 · 星宇航空</div>
+<div class="meta">星宇航空加班機：台北來回連行李 $1,294（2026-12-18 發布）</div>
+<div class="remark">已包 23kg 寄艙行李</div>
+<div class="meta">平均價約 HK$2,160 · 來源：<a class="src" href="https://www.instagram.com/p/DhEMk6PPbtM/" target="_blank" rel="noopener">平機票雷達 CheapFlightRadar ↗</a></div>
+</article><article class="card deal" data-route-card
+ data-origin="香港" data-region="日本"
+ data-search="香港福岡日本香港航空">
+<div class="route">香港 → 福岡</div>
+<div class="price">HK$1,700</div>
+<div><span class="badge plain">來回</span> <span class="badge plain">淡季</span> <span class="badge good">低於平均價 35%</span></div>
+<div class="meta">出發 2027-01-17 → 回程 2027-01-22 · 香港航空</div>
+<div class="meta">香港航空福岡來回連稅 $1,700 起，包 23kg 行李（2026-12-15 發布）</div>
+<div class="remark">已包 23kg 寄艙行李</div>
+<div class="meta">平均價約 HK$2,600 · 來源：<a class="src" href="https://www.instagram.com/p/Dg9tMIDz4xH/" target="_blank" rel="noopener">平機票雷達 CheapFlightRadar ↗</a></div>
+</article><article class="card deal" data-route-card
+ data-origin="香港" data-region="台灣"
+ data-search="香港台北台灣大灣區航空">
+<div class="route">香港 → 台北</div>
+<div class="price">HK$1,114</div>
+<div><span class="badge plain">來回</span> <span class="badge good">低於平均價 30%</span></div>
+<div class="meta"> · 大灣區航空</div>
+<div class="meta">【台北】大灣區航空來回台北連稅$1,114起！（2026-12-17 前後發布）</div>
+<div class="remark warn">⚠️ 未註明行李，落單前要確認是否包 20kg 寄艙行李</div>
+<div class="meta">平均價約 HK$1,600 · 來源：<a class="src" href="https://flyagain.la/page/15/" target="_blank" rel="noopener">又飛啦 Flyagain.la ↗</a></div>
+</article></div><h2>各航線最新最低價（來回）</h2><div class="filters">
+<select id="f-origin"><option value="">全部出發地</option>
+<option>廣州</option><option>深圳</option><option>香港</option></select>
+<select id="f-region"><option value="">全部地區</option>
+<option>中國內地</option><option>北美西岸</option><option>台灣</option><option>德州</option><option>日本</option></select>
+<input id="f-q" type="search" placeholder="搜尋目的地／航空公司">
+</div><div class="grid"><article class="card" data-route-card
+ data-origin="香港" data-region="台灣"
+ data-search="香港台北台灣大灣區航空">
+<div class="route">香港 → 台北</div>
+<div class="price">HK$1,114</div>
+<div><span class="badge plain">來回</span> <span class="badge good">低於平均價 30%</span></div>
+<div class="meta"> · 大灣區航空</div>
+<div class="meta">【台北】大灣區航空來回台北連稅$1,114起！（2026-12-17 前後發布）</div>
+<div class="remark warn">⚠️ 未註明行李，落單前要確認是否包 20kg 寄艙行李</div>
+<div class="meta">平均價約 HK$1,600 · 來源：<a class="src" href="https://flyagain.la/page/15/" target="_blank" rel="noopener">又飛啦 Flyagain.la ↗</a></div>
+</article><article class="card" data-route-card
+ data-origin="香港" data-region="中國內地"
+ data-search="香港北京中國內地">
+<div class="route">香港 → 北京</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$2,200（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="香港" data-region="日本"
+ data-search="香港札幌日本">
+<div class="route">香港 → 札幌</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$3,200（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="香港" data-region="日本"
+ data-search="香港仙台日本">
+<div class="route">香港 → 仙台</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$2,800（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="香港" data-region="日本"
+ data-search="香港東京日本">
+<div class="route">香港 → 東京</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$3,000（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="香港" data-region="日本"
+ data-search="香港大阪日本">
+<div class="route">香港 → 大阪</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$2,800（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="香港" data-region="日本"
+ data-search="香港名古屋日本">
+<div class="route">香港 → 名古屋</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$2,700（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="香港" data-region="日本"
+ data-search="香港福岡日本香港航空">
+<div class="route">香港 → 福岡</div>
+<div class="price">HK$1,700</div>
+<div><span class="badge plain">來回</span> <span class="badge plain">淡季</span> <span class="badge good">低於平均價 35%</span></div>
+<div class="meta">出發 2027-01-17 → 回程 2027-01-22 · 香港航空</div>
+<div class="meta">香港航空福岡來回連稅 $1,700 起，包 23kg 行李（2026-12-15 發布）</div>
+<div class="remark">已包 23kg 寄艙行李</div>
+<div class="meta">平均價約 HK$2,600 · 來源：<a class="src" href="https://www.instagram.com/p/Dg9tMIDz4xH/" target="_blank" rel="noopener">平機票雷達 CheapFlightRadar ↗</a></div>
+</article><article class="card" data-route-card
+ data-origin="香港" data-region="日本"
+ data-search="香港鹿兒島日本">
+<div class="route">香港 → 鹿兒島</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$2,600（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="香港" data-region="日本"
+ data-search="香港沖繩日本">
+<div class="route">香港 → 沖繩</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$2,400（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="深圳" data-region="台灣"
+ data-search="深圳台北台灣">
+<div class="route">深圳 → 台北</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$1,600（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="深圳" data-region="中國內地"
+ data-search="深圳北京中國內地">
+<div class="route">深圳 → 北京</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$2,200（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="深圳" data-region="日本"
+ data-search="深圳札幌日本">
+<div class="route">深圳 → 札幌</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$3,200（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="深圳" data-region="日本"
+ data-search="深圳仙台日本">
+<div class="route">深圳 → 仙台</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$2,800（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="深圳" data-region="日本"
+ data-search="深圳東京日本">
+<div class="route">深圳 → 東京</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$3,000（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="深圳" data-region="日本"
+ data-search="深圳大阪日本">
+<div class="route">深圳 → 大阪</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$2,800（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="深圳" data-region="日本"
+ data-search="深圳名古屋日本">
+<div class="route">深圳 → 名古屋</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$2,700（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="深圳" data-region="日本"
+ data-search="深圳福岡日本">
+<div class="route">深圳 → 福岡</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$2,600（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="深圳" data-region="日本"
+ data-search="深圳鹿兒島日本">
+<div class="route">深圳 → 鹿兒島</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$2,600（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="深圳" data-region="日本"
+ data-search="深圳沖繩日本">
+<div class="route">深圳 → 沖繩</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$2,400（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="香港" data-region="北美西岸"
+ data-search="香港西雅圖北美西岸">
+<div class="route">香港 → 西雅圖</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$6,500（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="香港" data-region="北美西岸"
+ data-search="香港溫哥華北美西岸">
+<div class="route">香港 → 溫哥華</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$6,500（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="香港" data-region="北美西岸"
+ data-search="香港波特蘭（西雅圖附近）北美西岸">
+<div class="route">香港 → 波特蘭（西雅圖附近）</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$7,000（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="香港" data-region="北美西岸"
+ data-search="香港貝靈漢（溫哥華／西雅圖附近）北美西岸">
+<div class="route">香港 → 貝靈漢（溫哥華／西雅圖附近）</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$7,000（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="香港" data-region="北美西岸"
+ data-search="香港阿博茨福德（溫哥華附近）北美西岸">
+<div class="route">香港 → 阿博茨福德（溫哥華附近）</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$7,000（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="香港" data-region="德州"
+ data-search="香港達拉斯德州">
+<div class="route">香港 → 達拉斯</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$7,500（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="香港" data-region="德州"
+ data-search="香港休斯頓德州">
+<div class="route">香港 → 休斯頓</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$7,500（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="香港" data-region="德州"
+ data-search="香港奧斯汀德州">
+<div class="route">香港 → 奧斯汀</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$8,000（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="深圳" data-region="北美西岸"
+ data-search="深圳西雅圖北美西岸">
+<div class="route">深圳 → 西雅圖</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$6,500（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="深圳" data-region="北美西岸"
+ data-search="深圳溫哥華北美西岸">
+<div class="route">深圳 → 溫哥華</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$6,500（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="深圳" data-region="北美西岸"
+ data-search="深圳波特蘭（西雅圖附近）北美西岸">
+<div class="route">深圳 → 波特蘭（西雅圖附近）</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$7,000（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="深圳" data-region="北美西岸"
+ data-search="深圳貝靈漢（溫哥華／西雅圖附近）北美西岸">
+<div class="route">深圳 → 貝靈漢（溫哥華／西雅圖附近）</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$7,000（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="深圳" data-region="北美西岸"
+ data-search="深圳阿博茨福德（溫哥華附近）北美西岸">
+<div class="route">深圳 → 阿博茨福德（溫哥華附近）</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$7,000（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="深圳" data-region="德州"
+ data-search="深圳達拉斯德州">
+<div class="route">深圳 → 達拉斯</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$7,500（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="深圳" data-region="德州"
+ data-search="深圳休斯頓德州">
+<div class="route">深圳 → 休斯頓</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$7,500（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="深圳" data-region="德州"
+ data-search="深圳奧斯汀德州">
+<div class="route">深圳 → 奧斯汀</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$8,000（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="廣州" data-region="北美西岸"
+ data-search="廣州西雅圖北美西岸">
+<div class="route">廣州 → 西雅圖</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$6,500（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="廣州" data-region="北美西岸"
+ data-search="廣州溫哥華北美西岸">
+<div class="route">廣州 → 溫哥華</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$6,500（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="廣州" data-region="北美西岸"
+ data-search="廣州波特蘭（西雅圖附近）北美西岸">
+<div class="route">廣州 → 波特蘭（西雅圖附近）</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$7,000（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="廣州" data-region="北美西岸"
+ data-search="廣州貝靈漢（溫哥華／西雅圖附近）北美西岸">
+<div class="route">廣州 → 貝靈漢（溫哥華／西雅圖附近）</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$7,000（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="廣州" data-region="北美西岸"
+ data-search="廣州阿博茨福德（溫哥華附近）北美西岸">
+<div class="route">廣州 → 阿博茨福德（溫哥華附近）</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$7,000（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="廣州" data-region="德州"
+ data-search="廣州達拉斯德州">
+<div class="route">廣州 → 達拉斯</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$7,500（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="廣州" data-region="德州"
+ data-search="廣州休斯頓德州">
+<div class="route">廣州 → 休斯頓</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$7,500（淡季、連 20kg 行李）</div>
+</article><article class="card" data-route-card
+ data-origin="廣州" data-region="德州"
+ data-search="廣州奧斯汀德州">
+<div class="route">廣州 → 奧斯汀</div>
+<div class="price">—</div>
+<div class="meta">暫時未有價格數據（來源可能被限流，下一輪會再試）<br>
+參考平均價約 HK$8,000（淡季、連 20kg 行李）</div>
+</article></div><h2>📰 優惠網站最新情報</h2><p class="note">來自 MeetHK／Flyday／Flyagain／平機票雷達，只列符合監察航線嘅優惠；套票同酒店優惠已過濾。</p><div class="grid"><article class="card" data-route-card
+ data-origin="香港" data-region="日本"
+ data-search="香港大阪日本樂桃航空 Peach">
+<div class="route">香港 → 大阪</div>
+<div class="price">HK$549</div>
+<div><span class="badge plain">單程</span> <span class="badge plain">旺季</span> </div>
+<div class="meta">出發 2026-12-28 · 樂桃航空 Peach</div>
+<div class="meta">樂桃大阪跨年單程 $549 連 20kg 行李（2026-12-17 發布）</div>
+<div class="remark">已包 20kg 寄艙行李</div>
+<div class="meta">平均價約 HK$2,268 · 來源：<a class="src" href="https://www.threads.com/@cheapflightradar/post/DhCwvFLmK5g" target="_blank" rel="noopener">平機票雷達 CheapFlightRadar ↗</a></div>
+</article><article class="card" data-route-card
+ data-origin="香港" data-region="台灣"
+ data-search="香港台北台灣大灣區航空">
+<div class="route">香港 → 台北</div>
+<div class="price">HK$1,114</div>
+<div><span class="badge plain">來回</span> <span class="badge good">低於平均價 30%</span></div>
+<div class="meta"> · 大灣區航空</div>
+<div class="meta">【台北】大灣區航空來回台北連稅$1,114起！（2026-12-17 前後發布）</div>
+<div class="remark warn">⚠️ 未註明行李，落單前要確認是否包 20kg 寄艙行李</div>
+<div class="meta">平均價約 HK$1,600 · 來源：<a class="src" href="https://flyagain.la/page/15/" target="_blank" rel="noopener">又飛啦 Flyagain.la ↗</a></div>
+</article><article class="card" data-route-card
+ data-origin="香港" data-region="台灣"
+ data-search="香港台北台灣星宇航空">
+<div class="route">香港 → 台北</div>
+<div class="price">HK$1,294</div>
+<div><span class="badge plain">來回</span> <span class="badge plain">旺季</span> <span class="badge good">低於平均價 40%</span></div>
+<div class="meta">出發 2026-12-31 → 回程 2027-01-04 · 星宇航空</div>
+<div class="meta">星宇航空加班機：台北來回連行李 $1,294（2026-12-18 發布）</div>
+<div class="remark">已包 23kg 寄艙行李</div>
+<div class="meta">平均價約 HK$2,160 · 來源：<a class="src" href="https://www.instagram.com/p/DhEMk6PPbtM/" target="_blank" rel="noopener">平機票雷達 CheapFlightRadar ↗</a></div>
+</article><article class="card" data-route-card
+ data-origin="香港" data-region="台灣"
+ data-search="香港台北台灣星宇航空">
+<div class="route">香港 → 台北</div>
+<div class="price">HK$1,543</div>
+<div><span class="badge plain">來回</span> <span class="badge plain">淡季</span> <span class="badge plain">平過平均 4%</span></div>
+<div class="meta">出發 2027-01-15 · 星宇航空</div>
+<div class="meta">【台北】星宇航空來回台北連稅$1,543起！2027年1月至3月指定日子出發（2026-12-17 發布）</div>
+<div class="remark warn">⚠️ 未註明行李，落單前要確認是否包 20kg 寄艙行李</div>
+<div class="meta">平均價約 HK$1,600 · 來源：<a class="src" href="https://flyagain.la/page/15/" target="_blank" rel="noopener">又飛啦 Flyagain.la ↗</a></div>
+</article><article class="card" data-route-card
+ data-origin="香港" data-region="台灣"
+ data-search="香港台北台灣國泰航空">
+<div class="route">香港 → 台北</div>
+<div class="price">HK$1,656</div>
+<div><span class="badge plain">來回</span> <span class="badge plain">淡季</span> </div>
+<div class="meta">出發 2027-01-15 · 國泰航空</div>
+<div class="meta">【台灣】國泰航空來回台北連稅$1,656起！2027年1月至3月出發（2026-12-17 發布）</div>
+<div class="remark warn">⚠️ 未註明行李，落單前要確認是否包 20kg 寄艙行李</div>
+<div class="meta">平均價約 HK$1,600 · 來源：<a class="src" href="https://flyagain.la/page/15/" target="_blank" rel="noopener">又飛啦 Flyagain.la ↗</a></div>
+</article><article class="card" data-route-card
+ data-origin="香港" data-region="日本"
+ data-search="香港福岡日本香港航空">
+<div class="route">香港 → 福岡</div>
+<div class="price">HK$1,700</div>
+<div><span class="badge plain">來回</span> <span class="badge plain">淡季</span> <span class="badge good">低於平均價 35%</span></div>
+<div class="meta">出發 2027-01-17 → 回程 2027-01-22 · 香港航空</div>
+<div class="meta">香港航空福岡來回連稅 $1,700 起，包 23kg 行李（2026-12-15 發布）</div>
+<div class="remark">已包 23kg 寄艙行李</div>
+<div class="meta">平均價約 HK$2,600 · 來源：<a class="src" href="https://www.instagram.com/p/Dg9tMIDz4xH/" target="_blank" rel="noopener">平機票雷達 CheapFlightRadar ↗</a></div>
+</article></div><h2>數據來源狀態</h2><table><tr><th>來源</th><th>今輪狀態</th></tr><tr><td>離線模式</td><td>只用現有紀錄重新產生網站</td></tr></table>
+</div></main>
+<footer><div class="wrap">
+<p>資料來源：Google Flights、Travelpayouts（Aviasales 快取價）、MeetHK、Flyday.hk、又飛啦 Flyagain.la、平機票雷達 CheapFlightRadar。
+機票價格隨時變動，顯示價錢只係監察時嘅紀錄，落單前請到來源網站確認最終價錢、日期同行李額。</p>
+</div></footer>
+<script>
+function applyFilters(){
+  const o=document.getElementById('f-origin').value;
+  const r=document.getElementById('f-region').value;
+  const q=document.getElementById('f-q').value.trim();
+  document.querySelectorAll('[data-route-card]').forEach(c=>{
+    const ok=(!o||c.dataset.origin===o)&&(!r||c.dataset.region===r)
+      &&(!q||c.dataset.search.includes(q));
+    c.style.display=ok?'':'none';
+  });
+}
+['f-origin','f-region','f-q'].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el){el.addEventListener('input',applyFilters);el.addEventListener('change',applyFilters);}
+});
+</script>
+</body></html>
