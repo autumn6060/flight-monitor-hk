@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19T16:29:02+08:00",
+  "updated_at": "2026-12-20T00:23:53+08:00",
   "latest": [
     {
       "source": "flyday",
@@ -19,7 +19,7 @@
       "baggage_note": "已包 23kg 寄艙行李",
       "url": "https://flyday.hk/cathay-pacific-taiwan-promotions",
       "title": "【國泰航空台灣優惠】國泰都減台灣線燃油！來回台北、高雄連稅1千6起！包23kg行李！",
-      "observed_at": "2026-12-19T16:31:18+08:00",
+      "observed_at": "2026-12-20T00:26:09+08:00",
       "season": "淡季",
       "est_total_hkd": 1454,
       "baggage_remark": "已包 23kg 寄艙行李",
@@ -35,7 +35,7 @@
       "region": "北美西岸",
       "price_hkd": 4341,
       "trip_type": "來回",
-      "depart_date": "2026-12-15",
+      "depart_date": null,
       "return_date": null,
       "airline": "",
       "stops": "",
@@ -43,11 +43,11 @@
       "baggage_note": "已包 23kg 寄艙行李",
       "url": "https://flyday.hk/united-airlines-usa-promotion",
       "title": "【聯合航空美國優惠】減到出年4月，來回洛杉磯 檀香山 西雅圖連稅4千3起！",
-      "observed_at": "2026-12-19T16:31:18+08:00",
-      "season": "淡季",
+      "observed_at": "2026-12-20T00:26:09+08:00",
+      "season": "未定",
       "est_total_hkd": 4341,
       "baggage_remark": "已包 23kg 寄艙行李",
-      "id": "eaf1bf9931c94d5b"
+      "id": "46df8c3e7ced61cb"
     },
     {
       "source": "flyday",
@@ -67,11 +67,35 @@
       "baggage_note": "已包 23kg 寄艙行李",
       "url": "https://flyday.hk/starlux-airlines",
       "title": "【星宇航空台灣優惠】跨年再平一百！來回台北連稅1千3起，包23kg行李！",
-      "observed_at": "2026-12-19T16:31:18+08:00",
+      "observed_at": "2026-12-20T00:26:09+08:00",
       "season": "淡季",
       "est_total_hkd": 1320,
       "baggage_remark": "已包 23kg 寄艙行李",
       "id": "b87d9f564ae5761c"
+    },
+    {
+      "source": "flyagain",
+      "source_name": "又飛啦 Flyagain.la",
+      "origin": "HKG",
+      "origin_name": "香港",
+      "dest": "YVR",
+      "dest_name": "溫哥華",
+      "region": "北美西岸",
+      "price_hkd": 5424,
+      "trip_type": "來回",
+      "depart_date": "2027-01-15",
+      "return_date": null,
+      "airline": "",
+      "stops": "",
+      "baggage": "included",
+      "baggage_note": "已包 23kg 寄艙行李",
+      "url": "https://flyagain.la/5584/?utm_source=rss&utm_medium=rss&utm_campaign=%25e3%2580%2590%25e6%25ba%25ab%25e5%2593%25a5%25e8%258f%25af%25e3%2580%2591%25e6%258a%25b5%25e5%2583%25b9%25e7%259b%25b4%25e8%2588%25aa%25ef%25bc%2581%25e6%25a9%25ab%25e8%25b7%25a8%25e6%2596%25b0%25e5%25b9%25b4%25e9%2583%25bd%25e5%25be%2597%25ef%25bc%2581%25e9%25a6%2599%25e6%25b8%25af%25e8%2588%25aa%25e7%25a9%25ba%25e7%259b%25b4",
+      "title": "【溫哥華】抵價直航！橫跨新年都得！香港航空直航溫哥華連稅$5,424起！2027年1月至3月指定日子出發",
+      "observed_at": "2026-12-20T00:26:10+08:00",
+      "season": "淡季",
+      "est_total_hkd": 5424,
+      "baggage_remark": "已包 23kg 寄艙行李",
+      "id": "cbf6addef6ea99f4"
     },
     {
       "source": "flyagain",
@@ -91,7 +115,7 @@
       "baggage_note": "",
       "url": "https://flyagain.la/5558/?utm_source=rss&utm_medium=rss&utm_campaign=%25e3%2580%2590%25e5%258f%25b0%25e7%2581%25a3%25e3%2580%2591%25e5%259b%259e%25e8%2590%25bd%25e8%2587%25b3%25e5%258d%2583%25e4%25b8%2583%25e6%259c%2589%25e6%2589%25be%25ef%25bc%2581%25e5%258f%25af%25e4%25bb%25a5open-jaw%25ef%25bc%2581%25e5%259c%258b%25e6%25b3%25b0%25e8%2588%25aa%25e7%25a9%25ba%25e4%25be%2586%25e5%259b%259e",
       "title": "【台灣】回落至千七有找！可以open jaw！國泰航空來回台北連稅$1,656起！2027年1月至3月出發",
-      "observed_at": "2026-12-19T16:31:18+08:00",
+      "observed_at": "2026-12-20T00:26:10+08:00",
       "season": "淡季",
       "est_total_hkd": 1656,
       "baggage_remark": "⚠️ 未註明行李，落單前要確認是否包 20kg 寄艙行李",
@@ -115,7 +139,7 @@
       "baggage_note": "",
       "url": "https://flyagain.la/5562/?utm_source=rss&utm_medium=rss&utm_campaign=%25e3%2580%2590%25e5%258f%25b0%25e5%258c%2597%25e3%2580%2591%25e6%258a%25b5%25ef%25bc%2581%25e6%25b8%259b%25e5%2583%25b9%25e5%258d%25b3%25e8%25b7%258c%25e7%25a9%25bf%25e5%258d%2583%25e5%2585%25ad%25ef%25bc%2581%25e6%2598%259f%25e5%25ae%2587%25e8%2588%25aa%25e7%25a9%25ba%25e4%25be%2586%25e5%259b%259e%25e5%258f%25b0%25e5%258c%2597",
       "title": "【台北】抵！減價即跌穿千六！星宇航空來回台北連稅$1,543起！2027年1月至3月指定日子出發",
-      "observed_at": "2026-12-19T16:31:18+08:00",
+      "observed_at": "2026-12-20T00:26:10+08:00",
       "season": "淡季",
       "est_total_hkd": 1543,
       "baggage_remark": "⚠️ 未註明行李，落單前要確認是否包 20kg 寄艙行李",
@@ -139,7 +163,7 @@
       "baggage_note": "",
       "url": "https://flyagain.la/5554/?utm_source=rss&utm_medium=rss&utm_campaign=%25e3%2580%2590%25e6%259c%25ad%25e5%25b9%258c%25e3%2580%2591%25e6%25b8%259b%25e7%2587%2583%25e6%25b2%25b9%25e8%25b2%25bb%25ef%25bc%2581%25e7%25b5%2582%25e6%2596%25bc%25e5%25b9%25b3%25e8%25bf%2594%25e5%25b0%2591%25e5%25b0%2591%25e5%2595%25a6%25ef%25bc%2581%25e5%259c%258b%25e6%25b3%25b0%25e8%2588%25aa%25e7%25a9%25ba%25e7%259b%25b4",
       "title": "【札幌】減燃油費！終於平返少少啦！國泰航空直航札幌連稅$4,353起！2027年4月至5月指定日子出發",
-      "observed_at": "2026-12-19T16:31:18+08:00",
+      "observed_at": "2026-12-20T00:26:10+08:00",
       "season": "淡季",
       "est_total_hkd": 4353,
       "baggage_remark": "⚠️ 未註明行李，落單前要確認是否包 20kg 寄艙行李",
@@ -162,6 +186,14 @@
       "discount_pct": 17.5,
       "url": "https://flyday.hk/starlux-airlines",
       "source": "Flyday.hk"
+    },
+    {
+      "route": "HKG-YVR",
+      "price_hkd": 5424,
+      "average_hkd": 6500,
+      "discount_pct": 16.6,
+      "url": "https://flyagain.la/5584/?utm_source=rss&utm_medium=rss&utm_campaign=%25e3%2580%2590%25e6%25ba%25ab%25e5%2593%25a5%25e8%258f%25af%25e3%2580%2591%25e6%258a%25b5%25e5%2583%25b9%25e7%259b%25b4%25e8%2588%25aa%25ef%25bc%2581%25e6%25a9%25ab%25e8%25b7%25a8%25e6%2596%25b0%25e5%25b9%25b4%25e9%2583%25bd%25e5%25be%2597%25ef%25bc%2581%25e9%25a6%2599%25e6%25b8%25af%25e8%2588%25aa%25e7%25a9%25ba%25e7%259b%25b4",
+      "source": "又飛啦 Flyagain.la"
     }
   ],
   "source_status": {
@@ -169,7 +201,7 @@
     "Travelpayouts": "未設定 TRAVELPAYOUTS_TOKEN，已跳過（見 README）",
     "MeetHK": "抓取失敗（HTTPError），下輪再試",
     "Flyday.hk": "讀咗 10 篇，符合監察航線 3 個優惠",
-    "又飛啦 Flyagain.la": "讀咗 10 篇，符合監察航線 3 個優惠",
+    "又飛啦 Flyagain.la": "讀咗 10 篇，符合監察航線 4 個優惠",
     "平機票雷達 CheapFlightRadar": "Threads 公開頁冇讀到優惠（建議設定 CHEAPFLIGHTRADAR_RSS_URL，見 README）"
   }
 }
