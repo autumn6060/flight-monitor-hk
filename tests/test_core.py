@@ -113,3 +113,15 @@ def test_stats():
     stats = route_season_stats(CFG, history)
     s = stats[("HKG-TPE", "淡季", "來回")]
     assert s["min"] == 1400 and s["avg"] == 1600 and s["count"] == 3
+
+
+def test_stats_dedupes_repeated_deal():
+    # 同一個優惠每 8 小時喺 RSS 再出現，唔應該當 17 個獨立樣本
+    deal = Observation(source="flyday", source_name="Flyday", origin="HKG",
+                       origin_name="香港", dest="OSA", dest_name="大阪",
+                       region="日本", price_hkd=1856,
+                       depart_date="2027-01-15", baggage="included",
+                       url="https://flyday.hk/example")
+    stats = route_season_stats(CFG, [deal] * 17)
+    s = stats[("HKG-OSA", "淡季", "來回")]
+    assert s["count"] == 1 and s["avg"] == 1856 and s["min"] == 1856

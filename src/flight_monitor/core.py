@@ -336,12 +336,22 @@ def parse_deal_text(
 
 # ---------------------------------------------------------------- 統計
 def route_season_stats(cfg: dict, history: list[Observation]) -> dict[tuple[str, str, str], dict]:
-    """key = (route_key, season, trip_type) -> {min, avg, median, count}，用連行李估計總價。"""
+    """key = (route_key, season, trip_type) -> {min, avg, median, count}，用連行李估計總價。
+
+    同一個優惠每輪（8 小時）都會喺 RSS 再出現一次，history 會累積大量
+    重複紀錄。統計前先用 dedupe_id 去重，否則同一個筍盤重複出現 8 次
+    就會令「實測平均」跌到等於筍盤價本身，之後同價嘅優惠永遠唔會再
+    低過平均 15%，警報等於自己熄咗自己。count 係去重後嘅獨立樣本數。
+    """
     groups: dict[tuple[str, str, str], list[int]] = {}
+    seen: set[str] = set()
     for o in history:
         season = o.season(cfg)
         if season == "未定":
             continue
+        if o.dedupe_id() in seen:
+            continue
+        seen.add(o.dedupe_id())
         groups.setdefault((o.route_key, season, o.trip_type), []).append(o.est_total_with_baggage(cfg))
     return {
         k: {"min": min(v), "avg": round(statistics.mean(v)),
