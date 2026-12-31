@@ -210,22 +210,30 @@ def render_seasons(cfg: dict, routes: list[Route], stats: dict,
         cells = [f"<td>{_esc(route.label)}</td><td>{_esc(route.region)}</td>"]
         for season in ("淡季", "旺季"):
             s = stats.get((route.key, season, "來回"))
-            if s:
-                cells.append(f'<td class="num">{_money(s["min"])}</td>'
-                             f'<td class="num">{_money(s["avg"])}<br>'
-                             f'<span class="note">{s["count"]} 個樣本</span></td>')
+            # 平均欄要同警報判斷用同一個平均（average_for）：獨立樣本未夠
+            # min_samples_for_measured_avg 之前用參考平均價，唔好將 1–7 個
+            # 筍盤樣本嘅平均當成航線平均，否則同首頁嘅折扣百分比對唔上
+            # （例：福岡首頁話低平均 32%，呢頁平均卻貼住筍盤價）。
+            avg, _ = average_for(cfg, route, season, "來回", stats)
+            min_samples = cfg["alert"]["min_samples_for_measured_avg"]
+            if s and s["count"] >= min_samples:
+                note = f'實測平均，{s["count"]} 個樣本'
+            elif s:
+                note = (f'參考價；實測平均 {_money(s["avg"])}'
+                        f'（{s["count"]} 個樣本，未夠 {min_samples} 個）')
             else:
-                avg, _ = average_for(cfg, route, season, "來回", stats)
-                cells.append(f'<td class="num">—</td>'
-                             f'<td class="num">{_money(avg)}<br>'
-                             f'<span class="note">參考價，未有實測</span></td>')
+                note = "參考價，未有實測"
+            cells.append(f'<td class="num">{_money(s["min"]) if s else "—"}</td>'
+                         f'<td class="num">{_money(avg)}<br>'
+                         f'<span class="note">{note}</span></td>')
         rows.append("<tr>" + "".join(cells) + "</tr>")
 
     peak_names = "、".join(peak_window_names(cfg))
     body = f"""<h2>淡季／旺季價格比較（來回，連 20kg 行李估計總價）</h2>
 <p class="note">旺季定義：出發日期落入 { _esc(peak_names) } 等時段（喺 config.yaml 可修改）；
-其餘日子為淡季。最低價同平均價嚟自系統累積嘅實測紀錄，樣本越多越準；
-未有實測嘅格會顯示參考平均價。單程優惠唔計入此表。</p>
+其餘日子為淡季。最低價嚟自系統累積嘅實測紀錄；平均欄同警報判斷用同一個平均——
+獨立樣本未夠 {cfg["alert"]["min_samples_for_measured_avg"]} 個之前顯示參考平均價
+（實測平均同樣本數會喺下面註明），夠數先改用實測平均。單程優惠唔計入此表。</p>
 <table>
 <tr><th>航線</th><th>地區</th><th class="num">淡季最低</th><th class="num">淡季平均</th>
 <th class="num">旺季最低</th><th class="num">旺季平均</th></tr>

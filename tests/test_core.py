@@ -125,3 +125,18 @@ def test_stats_dedupes_repeated_deal():
     stats = route_season_stats(CFG, [deal] * 17)
     s = stats[("HKG-OSA", "淡季", "來回")]
     assert s["count"] == 1 and s["avg"] == 1856 and s["min"] == 1856
+
+
+def test_seasons_page_average_matches_alert_average():
+    # 淡旺季頁平均欄要同警報判斷一致：樣本未夠 8 個顯示參考平均價，
+    # 唔可以將筍盤樣本平均（福岡 HK$1,733）當航線平均，同首頁對唔上。
+    from datetime import datetime
+
+    from flight_monitor.render import render_seasons
+
+    route = next(r for r in ROUTES if r.key == "HKG-FUK")
+    stats = {("HKG-FUK", "淡季", "來回"):
+             {"min": 1682, "avg": 1733, "median": 1733, "count": 4}}
+    html = render_seasons(CFG, [route], stats, datetime(2026, 12, 31, 12, 0))
+    assert "HK$2,600" in html  # 參考平均價做平均欄
+    assert "實測平均 HK$1,733（4 個樣本，未夠 8 個）" in html
