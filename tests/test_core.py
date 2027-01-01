@@ -81,7 +81,23 @@ def test_parse_body_prices_pair_with_body_dests():
               "另外福岡1月中下旬出發，折後來回連稅低至$1,682 起，包20kg寄艙行李"),
         today=date(2026, 12, 31))
     by_dest = {o.dest: o.price_hkd for o in obs}
-    assert by_dest == {"OKA": 1308, "FUK": 1682}
+    # 沖繩 $1,308 唔包行李，明言包 20kg 價係 $1,478，觀察價要用
+    # 包行李價，唔可以將 $1,308 標做已包行李。
+    assert by_dest == {"OKA": 1478, "FUK": 1682}
+    oka = next(o for o in obs if o.dest == "OKA")
+    assert oka.baggage == "included"
+    assert "1,308" in oka.baggage_note
+    assert all(o.baggage == "included" for o in obs)
+
+
+def test_parse_baggage_included_price_only():
+    # 只有包行李價、冇平啲嘅唔包行李價時，照用嗰個價並標已包。
+    obs = parse_deal_text(
+        CFG, BY_DEST, source="flyday", source_name="Flyday",
+        title="大灣區航空優惠：來回沖繩包20kg寄艙行李只需$1,478起",
+        today=date(2026, 12, 31))
+    assert len(obs) == 1
+    assert obs[0].price_hkd == 1478 and obs[0].baggage == "included"
 
 
 def test_parse_ignores_promo_amounts():

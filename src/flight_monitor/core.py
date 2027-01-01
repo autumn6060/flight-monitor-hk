@@ -168,6 +168,29 @@ _NOT_INCLUDED_PATTERNS = [
 ]
 
 
+def _baggage_included_price_positions(text: str) -> dict[int, int | None]:
+    """搵出明言係「包行李價」嘅價格位置：{價格位置: kg 或 None}。
+
+    例：「包20kg寄艙行李都只需$1,478」入面嘅 $1,478。呢種寫法通常
+    代表前面嗰個平啲嘅價唔包行李（2026-12-31 沖繩 $1,308 就係咁，
+    包 20kg 要 $1,478），唔可以將成篇文章嘅「包行李」標示套落
+    最平嗰個價度。
+    """
+    out: dict[int, int | None] = {}
+    pat = re.compile(
+        r"(?:包|連|含)\s*(?:埋)?\s*(\d+)?\s*(?:kg)?\s*(?:寄艙)?行李"
+        r"\s*(?:價)?\s*(?:都只需|只需|都係|低至|為)?\s*[:：]?\s*"
+        r"(?:HK\$|\$|港幣)\s*[\d,]{3,6}", re.I)
+    for m in pat.finditer(text or ""):
+        kg = int(m.group(1)) if m.group(1) else None
+        if kg is not None and kg < 20:
+            continue  # 包嘅行李唔夠 20kg，唔當包行李價
+        price_at = re.search(r"(?:HK\$|\$|港幣)", m.group(0))
+        if price_at:
+            out[m.start() + price_at.start()] = kg
+    return out
+
+
 def detect_baggage(text: str) -> tuple[str, str]:
     """由優惠文判斷行李：回傳 (included/not_included/unknown, 備註)。"""
     t = text or ""
@@ -304,10 +327,12 @@ def parse_deal_text(
 
     prices = _extract_prices(title)
     hits = title_hits
+    segment = title
     if not prices:
         body_slice = body[:2000]
         prices = _extract_prices(body_slice)
         hits = dest_hits(body_slice)
+        segment = body_slice
         if not hits:
             # 內文冇再提目的地：標題只有一個目的地先配得準，多過一個就
             # 唔知邊個價屬邊度，寧願唔報都唔好誤配。
@@ -318,7 +343,9 @@ def parse_deal_text(
     if not prices:
         return []
 
+    included_at = _baggage_included_price_positions(segment)
     best: dict[str, int] = {}
+    best_included: dict[str, tuple[int, int | None]] = {}
     for price, pos in prices:
         # 配對到價格之前最近嘅目的地；冇就用第一個
         code = hits[0][1]
@@ -334,17 +361,34 @@ def parse_deal_text(
             continue
         if code not in best or price < best[code]:
             best[code] = price
+        if pos in included_at and (
+                code not in best_included or price < best_included[code][0]):
+            best_included[code] = (price, included_at[pos])
 
     obs = []
     for code, price in best.items():
         route = routes_by_dest[code]
+        obs_baggage, obs_note = baggage, baggage_note
+        if code in best_included:
+            inc_price, kg = best_included[code]
+            kg_text = f" {kg}kg" if kg else ""
+            if inc_price > price:
+                # 明言包行李價貴過最平價，即最平價唔包行李。用包行李價
+                # 做觀察價（比較基準係包 20kg），唔好將唔包行李嘅平價
+                # 標做已包行李。
+                obs_note = (f"已包{kg_text}寄艙行李"
+                            f"（唔包行李價 HK${price:,}）")
+                price = inc_price
+            else:
+                obs_note = f"已包{kg_text}寄艙行李"
+            obs_baggage = "included"
         obs.append(Observation(
             source=source, source_name=source_name,
             origin=origin, origin_name=origin_name,
             dest=code, dest_name=route.dest_name.split("（")[0], region=route.region,
             price_hkd=price, trip_type=trip_type,
             depart_date=depart.isoformat() if depart else None,
-            baggage=baggage, baggage_note=baggage_note,
+            baggage=obs_baggage, baggage_note=obs_note,
             url=url, title=title.strip(),
         ))
     return obs
