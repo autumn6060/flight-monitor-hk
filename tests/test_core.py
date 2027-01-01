@@ -69,6 +69,21 @@ def test_parse_multi_dest_and_skip_package():
         today=date(2026, 12, 19)) == []
 
 
+def test_parse_body_prices_pair_with_body_dests():
+    # 2026-12-31 Issue #7 誤報：標題冇 $ 價、價格喺內文，舊 code 用標題
+    # 嘅目的地位置配內文價格，沖繩 $1,308 配咗俾福岡。價格必須同內文
+    # 入面佢前面最近嘅目的地配對。
+    obs = parse_deal_text(
+        CFG, BY_DEST, source="flyday", source_name="Flyday",
+        title="〖大灣區航空日本優惠〗來回沖繩連稅1千3、來回福岡連稅1千6起",
+        body=("大灣區航空日本線再劈價！使用Citi卡官網85折優惠碼，"
+              "來回沖繩折後連稅低至$1,308 起，包20kg寄艙行李都只需$1,478 起！"
+              "另外福岡1月中下旬出發，折後來回連稅低至$1,682 起，包20kg寄艙行李"),
+        today=date(2026, 12, 31))
+    by_dest = {o.dest: o.price_hkd for o in obs}
+    assert by_dest == {"OKA": 1308, "FUK": 1682}
+
+
 def test_parse_ignores_promo_amounts():
     obs = parse_deal_text(
         CFG, BY_DEST, source="flyday", source_name="Flyday",

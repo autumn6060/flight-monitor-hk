@@ -284,21 +284,37 @@ def parse_deal_text(
     baggage, baggage_note = detect_baggage(text)
     depart = _extract_depart_date(text, today)
 
-    # 目的地關鍵字出現位置
-    hits: list[tuple[int, str]] = []
-    for code, kws in DEST_KEYWORDS.items():
-        if code not in routes_by_dest:
-            continue
-        for kw in kws:
-            for m in re.finditer(re.escape(kw), title, re.I):
-                hits.append((m.start(), code))
-    if not hits:
+    # 目的地關鍵字出現位置。價格同目的地必須喺同一段文字入面配對：
+    # 標題冇 $ 價、要落內文攞價時，唔可以用標題嘅位置去配內文嘅價格，
+    # 否則內文每個價嘅位置都大過標題所有目的地，全部會配晒俾標題最後
+    # 一個目的地（2026-12-31 福岡 HK$1,308 誤報就係咁嚟，嗰個係沖繩價）。
+    def dest_hits(s: str) -> list[tuple[int, str]]:
+        found: list[tuple[int, str]] = []
+        for code, kws in DEST_KEYWORDS.items():
+            if code not in routes_by_dest:
+                continue
+            for kw in kws:
+                for m in re.finditer(re.escape(kw), s, re.I):
+                    found.append((m.start(), code))
+        return sorted(found)
+
+    title_hits = dest_hits(title)
+    if not title_hits:
         return []
-    hits.sort()
 
     prices = _extract_prices(title)
+    hits = title_hits
     if not prices:
-        prices = _extract_prices(body[:2000])
+        body_slice = body[:2000]
+        prices = _extract_prices(body_slice)
+        hits = dest_hits(body_slice)
+        if not hits:
+            # 內文冇再提目的地：標題只有一個目的地先配得準，多過一個就
+            # 唔知邊個價屬邊度，寧願唔報都唔好誤配。
+            if len({code for _, code in title_hits}) == 1:
+                hits = [(0, title_hits[0][1])]
+            else:
+                return []
     if not prices:
         return []
 
