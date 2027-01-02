@@ -6,7 +6,7 @@
 
 site:
   title: "平機票監察站"
-  subtitle: "香港／深圳／廣州出發 · 每 8 小時自動更新"
+  subtitle: "香港／深圳／廣州出發 · 台北飛美西 · 每 8 小時自動更新"
   timezone: "Asia/Hong_Kong"
 
 # ---------- 航線 ----------
@@ -44,6 +44,15 @@ destinations_long:
   - { code: DFW, name: 達拉斯, region: 德州, reference_avg_hkd: 7500 }
   - { code: IAH, name: 休斯頓, region: 德州, reference_avg_hkd: 7500 }
   - { code: AUS, name: 奧斯汀, region: 德州, reference_avg_hkd: 8000 }
+
+# 額外航線（唔跟上面出發地 × 目的地全組合）：台北飛美西，
+# 同香港出發一齊比，睇經台灣轉機／分開買票係咪平啲。
+# 參考平均價係估計值（約 NT$27,000–29,000 來回連行李換算），
+# 累積夠實測樣本後會自動改用實測平均。
+extra_routes:
+  - { origin: TPE, origin_name: 台北, dest: SEA, dest_name: 西雅圖, region: 北美西岸, reference_avg_hkd: 6800 }
+  - { origin: TPE, origin_name: 台北, dest: SFO, dest_name: 舊金山, region: 北美西岸, reference_avg_hkd: 6800 }
+  - { origin: TPE, origin_name: 台北, dest: LAX, dest_name: 洛杉磯, region: 北美西岸, reference_avg_hkd: 7200 }
 
 # reference_avg_hkd = 初期「參考平均價」（來回連 20kg 行李，淡季）。
 # 系統累積夠實測數據（見 alert.min_samples_for_measured_avg）之後，

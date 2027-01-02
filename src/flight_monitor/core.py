@@ -47,6 +47,12 @@ def build_routes(cfg: dict) -> list[Route]:
                     dest=d["code"], dest_name=d["name"], region=d["region"],
                     reference_avg_hkd=int(d["reference_avg_hkd"]), haul=haul,
                 ))
+    for r in cfg.get("extra_routes", []):
+        routes.append(Route(
+            origin=r["origin"], origin_name=r["origin_name"],
+            dest=r["dest"], dest_name=r["dest_name"], region=r["region"],
+            reference_avg_hkd=int(r["reference_avg_hkd"]), haul="long",
+        ))
     return routes
 
 
@@ -234,6 +240,8 @@ DEST_KEYWORDS: dict[str, list[str]] = {
     "KOJ": ["鹿兒島"],
     "OKA": ["沖繩", "那霸"],
     "SEA": ["西雅圖"],
+    "SFO": ["舊金山", "三藩市"],
+    "LAX": ["洛杉磯"],
     "YVR": ["溫哥華"],
     "PDX": ["波特蘭"],
     "BLI": ["貝靈漢"],
@@ -242,7 +250,8 @@ DEST_KEYWORDS: dict[str, list[str]] = {
     "IAH": ["休斯頓", "houston"],
     "AUS": ["奧斯汀", "austin"],
 }
-ORIGIN_KEYWORDS = {"SZX": ["深圳出發", "深圳飛"], "CAN": ["廣州出發", "廣州飛"]}
+ORIGIN_KEYWORDS = {"SZX": ["深圳出發", "深圳飛"], "CAN": ["廣州出發", "廣州飛"],
+                   "TPE": ["台北出發", "桃園出發", "台灣出發", "台北飛", "桃園飛"]}
 
 # 來回價合理範圍（過濾優惠碼金額、單程 segment 價等雜訊）
 PRICE_FLOOR_ROUNDTRIP = {"台灣": 600, "中國內地": 700, "日本": 800, "北美西岸": 2500, "德州": 2500}
@@ -319,7 +328,7 @@ def parse_deal_text(
     origin, origin_name = "HKG", "香港"
     for code, kws in ORIGIN_KEYWORDS.items():
         if any(k in title for k in kws):
-            origin, origin_name = code, {"SZX": "深圳", "CAN": "廣州"}[code]
+            origin, origin_name = code, {"SZX": "深圳", "CAN": "廣州", "TPE": "台北"}[code]
 
     trip_type = "單程" if ("單程" in title and "來回" not in title) else "來回"
     baggage, baggage_note = detect_baggage(text)

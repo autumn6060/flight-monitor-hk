@@ -197,3 +197,17 @@ def test_exact_depart_date_is_not_approx():
     assert obs[0].depart_date == "2027-01-17"
     assert obs[0].depart_date_approx is False
     assert obs[0].depart_date_label() == "2027-01-17"
+
+
+def test_taipei_west_coast_extra_routes():
+    keys = {r.key for r in ROUTES}
+    assert {"TPE-SEA", "TPE-SFO", "TPE-LAX"} <= keys
+    # extra_routes 唔應該擴散成全組合（例如 TPE 飛德州、香港飛舊金山唔喺清單）
+    assert "TPE-DFW" not in keys and "HKG-SFO" not in keys
+    assert len(ROUTES) == 47
+    obs = parse_deal_text(
+        CFG, BY_DEST, source="flyday", source_name="Flyday",
+        title="台北飛西雅圖來回連稅$5,530起，包23kg行李，3月指定日子出發",
+        today=date(2027, 1, 2))
+    assert len(obs) == 1
+    assert obs[0].origin == "TPE" and obs[0].dest == "SEA"
