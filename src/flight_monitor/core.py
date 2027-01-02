@@ -97,6 +97,9 @@ class Observation:
     price_hkd: int
     trip_type: str = "來回"      # 來回 / 單程
     depart_date: str | None = None
+    # True = 來源只講月份／月份範圍，depart_date 係用月中（15 號）
+    # 做代表嚟分淡旺季，唔係真係嗰日有平飛，顯示時唔可以寫到實一實。
+    depart_date_approx: bool = False
     return_date: str | None = None
     airline: str = ""
     stops: str = ""
@@ -114,6 +117,15 @@ class Observation:
     def season(self, cfg: dict) -> str:
         d = date.fromisoformat(self.depart_date) if self.depart_date else None
         return season_of(cfg, d, self.region)
+
+    def depart_date_label(self) -> str:
+        """顯示用出發日期。推測日期只講月份，唔扮有實日。"""
+        if not self.depart_date:
+            return ""
+        if self.depart_date_approx:
+            d = date.fromisoformat(self.depart_date)
+            return f"約 {d.year} 年 {d.month} 月（指定日子）"
+        return self.depart_date
 
     def est_total_with_baggage(self, cfg: dict) -> int:
         """連 20kg 行李嘅估計總價（比較基準）。"""
@@ -253,15 +265,21 @@ def _extract_prices(text: str) -> list[tuple[int, int]]:
     return out
 
 
-def _extract_depart_date(text: str, today: date) -> date | None:
-    """由「2027年1月至3月出發」「12月17日出發」等估計最早出發日期。"""
+def _extract_depart_date(text: str, today: date) -> tuple[date | None, bool]:
+    """由「2027年1月至3月出發」「12月17日出發」等估計最早出發日期。
+
+    回傳 (日期, 是否推測)。只講月份時用月中做代表（分淡旺季用），
+    推測標記要跟住，顯示時只可以講約邊個月，唔可以寫成實日——
+    2027-01-01 沖繩／福岡來源平飛日子冇 1 月 15 號，網站就寫咗
+    「出發 2027-01-15」。
+    """
     m = re.search(r"(20\d{2})\s*年\s*(\d{1,2})\s*月", text)
     if m:
         y, mo = int(m.group(1)), int(m.group(2))
         if 1 <= mo <= 12:
             cand = date(y, mo, 15)
             # 已過去嘅月份多數係推廣起始日，唔係出發日，當未定
-            return cand if cand >= today else None
+            return (cand, True) if cand >= today else (None, False)
     m = re.search(r"(\d{1,2})\s*月\s*(\d{1,2})\s*日", text)
     if m:
         mo, d = int(m.group(1)), int(m.group(2))
@@ -271,15 +289,15 @@ def _extract_depart_date(text: str, today: date) -> date | None:
                 cand = date(today.year + 1, mo, d)
             elif cand < today:
                 # 最近過去嘅日期多數係推廣起始日，當未定
-                return None
-            return cand
+                return None, False
+            return cand, False
     m = re.search(r"(\d{1,2})\s*月(?:至|-|–|—)\s*(\d{1,2})\s*月", text)
     if m:
         mo = int(m.group(1))
         if 1 <= mo <= 12:
             y = today.year if mo >= today.month else today.year + 1
-            return date(y, mo, 15)
-    return None
+            return date(y, mo, 15), True
+    return None, False
 
 
 def parse_deal_text(
@@ -305,7 +323,7 @@ def parse_deal_text(
 
     trip_type = "單程" if ("單程" in title and "來回" not in title) else "來回"
     baggage, baggage_note = detect_baggage(text)
-    depart = _extract_depart_date(text, today)
+    depart, depart_approx = _extract_depart_date(text, today)
 
     # 目的地關鍵字出現位置。價格同目的地必須喺同一段文字入面配對：
     # 標題冇 $ 價、要落內文攞價時，唔可以用標題嘅位置去配內文嘅價格，
@@ -388,6 +406,7 @@ def parse_deal_text(
             dest=code, dest_name=route.dest_name.split("（")[0], region=route.region,
             price_hkd=price, trip_type=trip_type,
             depart_date=depart.isoformat() if depart else None,
+            depart_date_approx=depart_approx,
             baggage=obs_baggage, baggage_note=obs_note,
             url=url, title=title.strip(),
         ))

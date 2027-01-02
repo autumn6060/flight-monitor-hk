@@ -50,7 +50,7 @@ def format_deals(cfg: dict, deals: list[dict], site_url: str = "") -> str:
             f"，低於平均價 {d['discount_pct']:.0f}%（平均約 HK${d['average']:,}，{d['avg_source']}）"
         )
         if o.depart_date:
-            lines.append(f"  出發：{o.depart_date}" + (f" 至 {o.return_date}" if o.return_date else "")
+            lines.append(f"  出發：{o.depart_date_label()}" + (f" 至 {o.return_date}" if o.return_date else "")
                          + (f"（{d['season']}）" if d["season"] != "未定" else ""))
         lines.append(f"  行李：{o.baggage_remark(cfg)}")
         lines.append(f"  來源：{o.source_name}" + (f" {o.url}" if o.url else ""))

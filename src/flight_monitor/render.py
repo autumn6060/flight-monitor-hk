@@ -114,7 +114,7 @@ def _obs_card(cfg: dict, o: Observation, route: Route, stats: dict, deal: bool =
         badges += f'<span class="badge plain">平過平均 {pct:.0f}%</span>'
     dates = ""
     if o.depart_date:
-        dates = f"出發 {o.depart_date}" + (f" → 回程 {o.return_date}" if o.return_date else "")
+        dates = f"出發 {o.depart_date_label()}" + (f" → 回程 {o.return_date}" if o.return_date else "")
     warn = " warn" if o.baggage != "included" else ""
     src = f'<a class="src" href="{_esc(o.url)}" target="_blank" rel="noopener">{_esc(o.source_name)} ↗</a>' if o.url else _esc(o.source_name)
     title = f'<div class="meta">{_esc(o.title)}</div>' if o.title else ""

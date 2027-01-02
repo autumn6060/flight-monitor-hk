@@ -171,3 +171,29 @@ def test_seasons_page_average_matches_alert_average():
     html = render_seasons(CFG, [route], stats, datetime(2026, 12, 31, 12, 0))
     assert "HK$2,600" in html  # 參考平均價做平均欄
     assert "實測平均 HK$1,733（4 個樣本，未夠 8 個）" in html
+
+
+def test_month_only_depart_date_is_labelled_approx():
+    # 來源只講月份範圍時，15 號只係分淡旺季嘅代表，唔係平飛日子：
+    # 2027-01-01 沖繩／福岡平飛日子冇 1 月 15 號，網站唔可以寫
+    # 「出發 2027-01-15」。顯示要講約邊個月指定日子，淡旺季照分。
+    obs = parse_deal_text(
+        CFG, BY_DEST, source="flyday", source_name="Flyday",
+        title="【札幌】長榮航空來回札幌連稅$2,969起！2027年3月至6月指定日子出發，包20kg行李",
+        today=date(2027, 1, 2))
+    assert len(obs) == 1
+    assert obs[0].depart_date == "2027-03-15"  # 內部分類代表日不變
+    assert obs[0].depart_date_approx is True
+    assert obs[0].depart_date_label() == "約 2027 年 3 月（指定日子）"
+    assert obs[0].season(CFG) == "淡季"
+
+
+def test_exact_depart_date_is_not_approx():
+    obs = parse_deal_text(
+        CFG, BY_DEST, source="flyday", source_name="Flyday",
+        title="福岡來回連稅$1,682起，1月17日出發，包20kg行李",
+        today=date(2027, 1, 2))
+    assert len(obs) == 1
+    assert obs[0].depart_date == "2027-01-17"
+    assert obs[0].depart_date_approx is False
+    assert obs[0].depart_date_label() == "2027-01-17"
